@@ -2,3 +2,10 @@ node_modules/
 playwright-report/
 test-results/
 .auth/
+
+# Del 2 – stora filer och lokala hjälpfiler.
+# Skärmbilder under evidence/del2 ska committas som bevis.
+evidence/del2/cypress/videos/
+evidence/del2/cypress/downloads/
+cypress/downloads/
+.probe/

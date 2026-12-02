@@ -106,6 +106,66 @@ npm --prefix .\qa run report
 
 App-testet läser det första synliga arbetsflödet från dashboarden. Det öppnar `Read Models`, laddar om sidan och kontrollerar att fliken är kvar och att ändringsknappen är inaktiverad.
 
+## Del 2 – samma testfall i fyra verktyg
+
+Del 2 kör samma testfall i Playwright, Cypress, Selenium och WebdriverIO för att jämföra verktygen. Underlaget finns i `qa/del2/`:
+
+- `qa/del2/testspecifikation-del2.md` - testfallen Q2-WF-01, Q2-WF-02 och Q2-WF-03.
+- `qa/del2/verktygsjamforelse.md` - versioner, hinder per verktyg och resultattabell.
+- `qa/del2/shared/qlerify-ui.mjs` - selektorer och tidsgränser som alla fyra verktyg läser.
+- `qa/del2/shared/qlerify-public-config.mjs` - den publika appkonfiguration som Cypress behöver.
+
+Installera beroenden första gången:
+
+```powershell
+Set-Location "D:\LIA 2\code\qa"
+npm install
+npx playwright install chromium ffmpeg
+```
+
+Skapa inloggningssessionen. Lösenordet läses in maskerat och sparas inte i någon fil:
+
+```powershell
+Set-Location "D:\LIA 2\code\qa"
+$cred = Get-Credential -UserName 'din.adress@example.com' -Message 'Qlerify-inloggning'
+$env:QA_EMAIL = $cred.UserName
+$env:QA_PASSWORD = $cred.GetNetworkCredential().Password
+node .\tools\create-session.mjs
+Remove-Item Env:\QA_PASSWORD
+```
+
+Kontrollera sessionsfilen utan att visa några sessionsvärden:
+
+```powershell
+Set-Location "D:\LIA 2\code\qa"
+$env:QA_STORAGE_STATE = (Resolve-Path .\.auth\user.json).Path
+node .\tools\inspect-storage-state.mjs
+```
+
+Kör jämförelsen. Alla fyra verktyg använder samma session:
+
+```powershell
+Set-Location "D:\LIA 2\code"
+.\qa\run-del2.ps1
+```
+
+Kör ett enda verktyg eller med synligt fönster:
+
+```powershell
+Set-Location "D:\LIA 2\code"
+.\qa\run-del2.ps1 -Tool cypress
+.\qa\run-del2.ps1 -Tool playwright -Headed
+```
+
+Varje körning sparar ett underlag i `qa/evidence/del2/runs/`. Rapporter och bevis per verktyg:
+
+- Playwright: `qa/playwright-report/` och `qa/test-results/`.
+- Cypress: `qa/evidence/del2/cypress/screenshots/` och `qa/evidence/del2/cypress/videos/`.
+- Selenium: `qa/evidence/del2/selenium/`.
+- WebdriverIO: `qa/evidence/del2/wdio/`.
+
+Förutsättningar: Node och npm, Chrome eller Chromium, samt en giltig session i `qa/.auth/user.json`. Mappen `.auth` är ignorerad av Git. Videomappen för Cypress är också ignorerad eftersom filerna är stora.
+
 ## Mappstruktur
 
 - `qa/library/01-original/` - lokal kopia av originalfiler. Ändra inte innehållet.
