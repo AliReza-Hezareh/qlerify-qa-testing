@@ -1,0 +1,20 @@
+
+Execution of 1 workers started at 2026-12-02T01:25:52.519Z
+
+[0-0] RUNNING in chrome - file:///home/user/qlerify-qa-testing/qa/wdio/specs/q2-wf-01.e2e.js
+[0-0] PASSED in chrome - file:///home/user/qlerify-qa-testing/qa/wdio/specs/q2-wf-01.e2e.js
+
+ "spec" Reporter:
+------------------------------------------------------------------
+[chrome 158.0.8127.36 linux #0-0] Running: chrome (v158.0.8127.36) on linux
+[chrome 158.0.8127.36 linux #0-0] Session ID: 07752300769497e85e62cb5c328df353
+[chrome 158.0.8127.36 linux #0-0]
+[chrome 158.0.8127.36 linux #0-0] » wdio/specs/q2-wf-01.e2e.js
+[chrome 158.0.8127.36 linux #0-0] Del 2 – WebdriverIO
+[chrome 158.0.8127.36 linux #0-0]    ✓ Q2-WF-01: befintligt workflow finns kvar efter omladdning
+[chrome 158.0.8127.36 linux #0-0]
+[chrome 158.0.8127.36 linux #0-0] 1 passing (9s)
+
+
+Spec Files:	 1 passed, 1 total (100% completed) in 00:00:10  
+

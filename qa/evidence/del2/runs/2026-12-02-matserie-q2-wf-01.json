@@ -1,0 +1,13 @@
+[
+{"verktyg":"playwright","korning":1,"exitkod":0,"millisekunder":10543},
+{"verktyg":"cypress","korning":1,"exitkod":0,"millisekunder":13950},
+{"verktyg":"selenium","korning":1,"exitkod":0,"millisekunder":9186},
+{"verktyg":"wdio","korning":1,"exitkod":0,"millisekunder":11531},
+{"verktyg":"playwright","korning":2,"exitkod":0,"millisekunder":10159},
+{"verktyg":"cypress","korning":2,"exitkod":0,"millisekunder":13615},
+{"verktyg":"selenium","korning":2,"exitkod":0,"millisekunder":9237},
+{"verktyg":"wdio","korning":2,"exitkod":0,"millisekunder":10848},
+{"verktyg":"playwright","korning":3,"exitkod":0,"millisekunder":9636},
+{"verktyg":"cypress","korning":3,"exitkod":0,"millisekunder":13640},
+{"verktyg":"selenium","korning":3,"exitkod":0,"millisekunder":9185},
+{"verktyg":"wdio","korning":3,"exitkod":0,"millisekunder":11317}]

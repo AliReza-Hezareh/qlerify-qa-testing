@@ -127,8 +127,12 @@ Förväntat resultat: Text, id och lane är oförändrade efter omladdningen.
 
 | Testfall | Playwright | Cypress | Selenium | WebdriverIO |
 |---|---|---|---|---|
-| Q2-WF-01 | Implementerat | Implementerat | Implementerat | Implementerat |
+| Q2-WF-01 | Implementerat och kört | Implementerat och kört | Implementerat och kört | Implementerat och kört |
 | Q2-WF-02 | Ej implementerat | Ej implementerat | Ej implementerat | Ej implementerat |
 | Q2-WF-03 | Ej implementerat | Ej implementerat | Ej implementerat | Ej implementerat |
 
-Q2-WF-02 och Q2-WF-03 kräver selektorer för att skapa arbetsflöde, byta namn och ändra händelse. Dessa selektorer är inte fastställda ännu och tas fram vid den första inloggade körningen.
+Q2-WF-01 kördes tre gånger per verktyg den 2026-12-02. Resultaten finns i [testresultat-del2.md](testresultat-del2.md).
+
+Q2-WF-02 och Q2-WF-03 kräver selektorer för att skapa arbetsflöde, byta namn och ändra händelse. Dessa är inte fastställda ännu.
+
+Fastställt vid den första inloggade körningen: dashboardens kort är `a[href*="/workflow/"]`, arbetsflödets namn ligger i `.workflow-name` inne i kortet, och arbetsflödets URL har formen `/workflow/<projektId>/<workflowId>`.

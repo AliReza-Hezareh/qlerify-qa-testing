@@ -16,6 +16,17 @@
     section { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:18px; margin:0 0 16px; }
     pre { overflow:auto; background:#101828; color:#f9fafb; border-radius:6px; padding:14px; }
     a { color:var(--accent); font-weight:600; } li { margin:6px 0; }
+    table { border-collapse:collapse; width:100%; margin:0 0 12px; font-size:0.95rem; }
+    th,td { border:1px solid var(--line); padding:7px 9px; text-align:left; }
+    th { background:#eef2f6; }
+    .pass { font-weight:700; color:#027a48; }
+    .pass::before { content:"\2713"; margin-right:5px; }
+    .ejkord { font-weight:700; color:#b54708; }
+    .ejkord::before { content:"\2013"; margin-right:5px; }
+    .stapel { display:flex; align-items:center; gap:10px; margin:4px 0; }
+    .stapel span.namn { flex:0 0 120px; }
+    .stapel span.bar { background:var(--accent); height:16px; border-radius:3px; }
+    .stapel span.varde { flex:0 0 60px; }
   </style>
 </head>
 <body>
@@ -28,7 +39,38 @@
     <h2>PowerShell-kommandon</h2>
     <pre>Set-Location "D:\LIA 2\code"
 .\qa\run-tests.ps1
+.\qa\run-del2.ps1
 Start-Process .\qa\index.html</pre>
+  </section>
+  <section aria-labelledby="del2">
+    <h2 id="del2">Del 2 – samma testfall i fyra verktyg (2026-12-02)</h2>
+    <pre>Set-Location "D:\LIA 2\code"
+.\qa\run-del2.ps1
+.\qa\run-del2.ps1 -Tool cypress</pre>
+    <p>Testfall Q2-WF-01 kördes tre gånger i varje verktyg mot den inloggade appen, med samma selektorer och samma session. Miljö: Chrome 158 headless, Node 22. Appens version är okänd; bundlen hette <code>app.a5ae8899.js</code>.</p>
+    <table>
+      <caption>Resultat per verktyg, testfall Q2-WF-01, 2026-12-02</caption>
+      <tr><th>Verktyg</th><th>Version</th><th>Körningar</th><th>Pass</th><th>Fail</th><th>Blocked</th><th>Körtid median</th></tr>
+      <tr><td>Playwright</td><td>1.63.0</td><td>3</td><td class="pass">3</td><td>0</td><td>0</td><td>10,2 s</td></tr>
+      <tr><td>Cypress</td><td>16.5.0</td><td>3</td><td class="pass">3</td><td>0</td><td>0</td><td>13,6 s</td></tr>
+      <tr><td>Selenium</td><td>4.54.0</td><td>3</td><td class="pass">3</td><td>0</td><td>0</td><td>9,2 s</td></tr>
+      <tr><td>WebdriverIO</td><td>10.2.0</td><td>3</td><td class="pass">3</td><td>0</td><td>0</td><td>11,3 s</td></tr>
+      <tr><td>Q2-WF-02 och Q2-WF-03</td><td>-</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="ejkord">Ej körda</td></tr>
+    </table>
+    <h3>Körtid, median per verktyg</h3>
+    <div class="stapel"><span class="namn">Selenium</span><span class="bar" style="width:184px"></span><span class="varde">9,2 s</span></div>
+    <div class="stapel"><span class="namn">Playwright</span><span class="bar" style="width:204px"></span><span class="varde">10,2 s</span></div>
+    <div class="stapel"><span class="namn">WebdriverIO</span><span class="bar" style="width:226px"></span><span class="varde">11,3 s</span></div>
+    <div class="stapel"><span class="namn">Cypress</span><span class="bar" style="width:272px"></span><span class="varde">13,6 s</span></div>
+    <p>Stapellängden motsvarar 20 bildpunkter per sekund. Tiden är väggklocka och innehåller verktygets uppstart, webbläsarstart, testet och nedstängning. Mätningen gäller ett testfall på en maskin.</p>
+    <p>Inga produktfel bekräftades i Q2-WF-01. Två observationer om appen är dokumenterade separat.</p>
+    <ul>
+      <li><a href="./del2/testresultat-del2.md">Testresultat Del 2</a></li>
+      <li><a href="./del2/verktygsjamforelse.md">Verktygsjämförelse</a></li>
+      <li><a href="./del2/testspecifikation-del2.md">Testspecifikation Del 2</a></li>
+      <li><a href="./del2/observationer-del2.md">Observationer: Cypress-gren i appens bundle, inloggning svarar HTTP 200</a></li>
+      <li><a href="./evidence/del2/runs/">Körunderlag och loggar</a></li>
+    </ul>
   </section>
   <section aria-labelledby="app-005-retest">
     <h2 id="app-005-retest">Senaste QA-arbete – 2026-10-26</h2>

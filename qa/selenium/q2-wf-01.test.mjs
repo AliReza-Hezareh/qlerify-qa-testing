@@ -1,7 +1,7 @@
 import { strict as assert } from 'node:assert';
 import { after, before, test } from 'node:test';
 import { until } from 'selenium-webdriver';
-import { normalizeText, paths, selectors, timeouts, workflowIdFromUrl } from '../del2/shared/qlerify-ui.mjs';
+import { normalizeText, paths, selectors, timeouts, workflowRefFromUrl } from '../del2/shared/qlerify-ui.mjs';
 import { createDriver, openWithSession, saveScreenshot } from './driver.mjs';
 
 let driver;
@@ -28,20 +28,22 @@ test('Q2-WF-01: befintligt workflow finns kvar efter omladdning', async () => {
     );
     await driver.wait(until.elementIsVisible(link), timeouts.element);
 
-    const workflowName = normalizeText(await link.getText());
+    // Kortet innehåller även projektnamn och tidsstämpel, så bara titeln läses.
+    const titleElement = await link.findElement({ css: selectors.workflowName });
+    const workflowName = normalizeText(await titleElement.getText());
     assert.notEqual(workflowName, '', 'Arbetsflödet saknade synligt namn på dashboarden.');
 
     await link.click();
 
-    // A2: URL:en pekar på ett arbetsflöde med id.
+    // A2: URL:en pekar på ett arbetsflöde med projekt-id och arbetsflödes-id.
     await driver.wait(until.urlContains('/workflow/'), timeouts.navigation);
-    const workflowId = workflowIdFromUrl(await driver.getCurrentUrl());
-    assert.ok(workflowId, 'Kunde inte läsa arbetsflödets id ur URL:en.');
+    const ref = workflowRefFromUrl(await driver.getCurrentUrl());
+    assert.ok(ref && ref.workflowId, 'Kunde inte läsa arbetsflödets id ur URL:en.');
 
     await driver.navigate().refresh();
 
-    // A3: samma id efter omladdning.
-    await driver.wait(until.urlContains(`/workflow/${workflowId}`), timeouts.afterReload);
+    // A3: samma arbetsflöde efter omladdning.
+    await driver.wait(until.urlContains(ref.path), timeouts.afterReload);
 
     // A4: arbetsflödets namn syns fortfarande på sidan.
     await driver.wait(

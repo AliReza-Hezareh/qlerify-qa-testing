@@ -1,0 +1,5 @@
+
+Running 1 test using 1 worker
+
+[1/1] [playwright-del2] › tests/qlerify-del2.spec.ts:13:7 › Del 2 – Playwright › Q2-WF-01: befintligt workflow finns kvar efter omladdning
+  1 passed (9.0s)

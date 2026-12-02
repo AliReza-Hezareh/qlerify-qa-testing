@@ -9,8 +9,11 @@ export const paths = {
 };
 
 export const selectors = {
-  // Lista med arbetsflöden på dashboarden.
+  // Lista med arbetsflöden på dashboarden. Länken omsluter hela kortet.
   workflowLink: 'a[href*="/workflow/"]',
+  // Arbetsflödets namn inne i kortet. Kortet innehåller även projektnamn,
+  // organisation och tidsstämpel, som inte ingår i namnet.
+  workflowName: '.workflow-name',
 };
 
 export const timeouts = {
@@ -20,14 +23,22 @@ export const timeouts = {
   afterReload: 15000,
 };
 
-// Plockar ut arbetsflödets id ur en workflow-URL.
-// Returnerar null när URL:en inte innehåller något id.
-export function workflowIdFromUrl(url) {
+// Qlerifys arbetsflödes-URL har formen /workflow/<projektId>/<workflowId>.
+// Returnerar båda id:na, eller null när URL:en inte är en arbetsflödes-URL.
+export function workflowRefFromUrl(url) {
   if (typeof url !== 'string') {
     return null;
   }
-  const match = url.match(/\/workflow\/([^/?#]+)/);
-  return match ? match[1] : null;
+  const match = url.match(/\/workflow\/([^/?#]+)(?:\/([^/?#]+))?/);
+  if (!match) {
+    return null;
+  }
+  return { projectId: match[1], workflowId: match[2] ?? null, path: match[0] };
+}
+
+// Plockar ut arbetsflödets id. Returnerar null när id saknas.
+export function workflowIdFromUrl(url) {
+  return workflowRefFromUrl(url)?.workflowId ?? null;
 }
 
 // Normaliserar synlig text så att jämförelser före och efter omladdning

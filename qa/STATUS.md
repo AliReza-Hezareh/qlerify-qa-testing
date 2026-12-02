@@ -1,8 +1,19 @@
 # QA-status – Qlerify
 
-Senast uppdaterad: 2026-10-26
+Senast uppdaterad: 2026-12-02
 
 QA-ansvarig: Ali Reza Hezareh – testerna är inte godkända.
+
+## Del 2 – verktygsjämförelse 2026-12-02
+
+- Samma testfall körs nu i fyra verktyg: Playwright 1.63.0, Cypress 16.5.0, Selenium 4.54.0 och WebdriverIO 10.2.0.
+- Q2-WF-01 kördes tre gånger per verktyg mot den inloggade appen. 12 körningar, 12 Pass, 0 Fail.
+- Mediantid per körning: Selenium 9,2 s, Playwright 10,2 s, WebdriverIO 11,3 s, Cypress 13,6 s.
+- Q2-WF-02 och Q2-WF-03 är dokumenterade men inte implementerade och därför Ej körda.
+- Inga produktfel bekräftades i Q2-WF-01. Fyra fel i testkoden hittades och rättades.
+- Två observationer om appen: Cypress-gren kvar i den publika bundlen, och nekad inloggning svarar HTTP 200 med `ok:false`.
+- Inloggningen kan inte automatiseras. Kontot använder Google-inloggning med tvåstegsverifiering, och sessionen exporteras manuellt från testarens webbläsare.
+- [Testresultat](del2/testresultat-del2.md), [verktygsjämförelse](del2/verktygsjamforelse.md), [testspecifikation](del2/testspecifikation-del2.md) och [observationer](del2/observationer-del2.md).
 
 ## Dokumentation och APP-005-omtest 2026-10-26
 

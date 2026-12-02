@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { normalizeText, paths, selectors, timeouts, workflowIdFromUrl } from '../del2/shared/qlerify-ui.mjs';
+import { normalizeText, paths, selectors, timeouts, workflowRefFromUrl } from '../del2/shared/qlerify-ui.mjs';
 
 // Del 2: samma testfall körs i Playwright, Cypress, Selenium och WebdriverIO.
 // Playwright läser sessionen via storageState i playwright.config.ts.
@@ -20,20 +20,23 @@ test.describe('Del 2 – Playwright', () => {
       'Förutsättning saknas: dashboarden visade inget arbetsflöde att öppna.',
     ).toBeVisible({ timeout: timeouts.element });
 
-    const workflowName = normalizeText(await firstWorkflow.innerText());
+    // Kortet innehåller även projektnamn och tidsstämpel, så bara titeln läses.
+    const workflowName = normalizeText(
+      await firstWorkflow.locator(selectors.workflowName).first().innerText(),
+    );
     expect(workflowName, 'Arbetsflödet saknade synligt namn på dashboarden.').not.toBe('');
 
     await firstWorkflow.click();
 
-    // A2: URL:en pekar på ett arbetsflöde med id.
+    // A2: URL:en pekar på ett arbetsflöde med projekt-id och arbetsflödes-id.
     await expect(page).toHaveURL(/\/workflow\//, { timeout: timeouts.navigation });
-    const workflowId = workflowIdFromUrl(page.url());
-    expect(workflowId, 'Kunde inte läsa arbetsflödets id ur URL:en.').not.toBeNull();
+    const ref = workflowRefFromUrl(page.url());
+    expect(ref?.workflowId, 'Kunde inte läsa arbetsflödets id ur URL:en.').toBeTruthy();
 
     await page.reload({ timeout: timeouts.navigation });
 
-    // A3: samma id efter omladdning.
-    await expect(page).toHaveURL(new RegExp(`/workflow/${workflowId}`), {
+    // A3: samma arbetsflöde efter omladdning.
+    await expect(page).toHaveURL(new RegExp(ref.path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), {
       timeout: timeouts.afterReload,
     });
 

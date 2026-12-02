@@ -15,11 +15,11 @@ Testspecifikation: [QA-DEL2-TS-001](testspecifikation-del2.md)
 | Gemensam inloggningssession som alla fyra verktyg kan läsa | Klart, mekaniken verifierad |
 | Q2-WF-01 implementerat i alla fyra verktyg | Klart |
 | Q2-WF-01 kört med syntetisk session, som förväntat avbrott på A1 | Klart |
-| Q2-WF-01 kört med giltig inloggning | Ej genomfört |
+| Q2-WF-01 kört med giltig inloggning | Klart, 3 körningar per verktyg den 2026-12-02 |
+| Jämförelse av körtider och resultat mellan verktygen | Klart för Q2-WF-01 |
 | Q2-WF-02 och Q2-WF-03 implementerade | Ej genomfört |
-| Jämförelse av körtider och resultat mellan verktygen | Ej genomfört |
 
-Inga testresultat för inloggade körningar finns ännu. Tabellen i avsnitt 5 fylls i först när körningarna har gjorts.
+Resultaten finns i [testresultat-del2.md](testresultat-del2.md).
 
 ## 2. Testmiljö vid förberedelsen
 
@@ -92,14 +92,33 @@ Dessa värdar behövde öppnas för att köra testerna i containern: `app.qlerif
 
 ## 5. Resultat per verktyg
 
-Tabellen fylls i från faktiska körningar. Underlaget sparas av `qa/run-del2.ps1` i `qa/evidence/del2/runs/`.
+Testfall Q2-WF-01, tre körningar per verktyg, 2026-12-02. Miljön står i avsnitt 2.
 
-| Verktyg | Version | Webbläsare | Datum | Körtid | Pass | Fail | Blocked | Ej körda | Manuella ingrepp | Bevis |
+| Verktyg | Version | Webbläsare | Datum | Körtid median | Pass | Fail | Blocked | Ej körda | Manuella ingrepp | Bevis |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Playwright | | | | | | | | | | |
-| Cypress | | | | | | | | | | |
-| Selenium | | | | | | | | | | |
-| WebdriverIO | | | | | | | | | | |
+| Playwright | 1.63.0 | Chrome 158 headless | 2026-12-02 | 10,2 s | 3 | 0 | 0 | 0 | Inga under körning | `evidence/del2/runs/` |
+| Cypress | 16.5.0 | Chrome 158 headless | 2026-12-02 | 13,6 s | 3 | 0 | 0 | 0 | Inga under körning | `evidence/del2/runs/` |
+| Selenium | 4.54.0 | Chrome 158 headless | 2026-12-02 | 9,2 s | 3 | 0 | 0 | 0 | Inga under körning | `evidence/del2/runs/` |
+| WebdriverIO | 10.2.0 | Chrome 158 headless | 2026-12-02 | 11,3 s | 3 | 0 | 0 | 0 | Inga under körning | `evidence/del2/runs/` |
+
+Manuella ingrepp före körningarna, lika för alla fyra verktyg: testaren loggade in i sin egen webbläsare och exporterade sessionen till en fil. Inget verktyg kunde logga in själv, eftersom kontot använder Google-inloggning med tvåstegsverifiering.
+
+Sammanlagt 12 körningar, 12 Pass och 0 Fail. Appen behöll arbetsflödets id och namn efter omladdning i samtliga körningar. Fullständiga siffror, körtider per körning och avgränsningar finns i [testresultat-del2.md](testresultat-del2.md).
+
+## 5.1 Skillnader mellan verktygen som visade sig i praktiken
+
+| Fråga | Playwright | Cypress | Selenium | WebdriverIO |
+|---|---|---|---|---|
+| Kunde köra appen utan åtgärd i testkoden | Ja | Nej, kräver att `Cypress.env` läggs tillbaka | Ja | Ja |
+| Behövde separat driver | Nej | Nej | Ja, chromedriver | Ja, chromedriver |
+| Gjorde om kontrollen efter omladdning utan extra kod | Ja, `expect.poll` | Nej, `then` bryter omförsöken | Ja, `driver.wait` | Ja, `browser.waitUntil` |
+| Kräver att en selektor matchar exakt ett element | Ja, vid åtgärder | Nej, tar första träffen | Nej, tar första träffen | Ja |
+| Video utan extra konfiguration | Nej, kräver ffmpeg | Ja | Nej, egen kod behövs | Nej, egen kod behövs |
+| Skärmbild vid fel utan extra kod | Ja | Ja | Nej, egen kod behövs | Nej, egen kod behövs |
+| Körs i samma JavaScript-kontext som appen | Nej | Ja | Nej | Nej |
+| Körtid median för Q2-WF-01 | 10,2 s | 13,6 s | 9,2 s | 11,3 s |
+
+Den sista raden i tabellen är den viktigaste för testvaliditeten: Cypress kör i samma kontext som appen, och den här appen beter sig annorlunda när Cypress upptäcks. Se OBS-DEL2-01.
 
 ## 6. Kontroll av harnessen med syntetisk session
 
